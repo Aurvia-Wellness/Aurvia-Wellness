@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurvia Wellness — Spa &amp; Massage Menu | Sikar</title>
+    <!-- Classic Editorial Fonts with Graceful Native Fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#F7F3EC',
+                        alabaster: '#EFE9DF',
+                        saddle: '#5E3B27',
+                        forest: '#217946',
+                        'forest-dark': '#185A34',
+                        espresso: '#1E1916',
+                        brass: '#B5945B',
+                        muted: '#665A50',
+                        rule: '#DCD4C8'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #F7F3EC;
+            color: #1E1916;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        /* Subtle atmospheric pattern for hero */
+        .hero-texture {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(181, 148, 91, 0.18), transparent 46%),
+                radial-gradient(circle at 82% 76%, rgba(33, 121, 70, 0.22), transparent 50%),
+                linear-gradient(135deg, #241C17 0%, #3A271C 52%, #1D3527 100%);
+        }
+
+        /* Gallery warm-stone & botanical gradients */
+        .slot-stone-1 { background: linear-gradient(145deg, #5E3B27 0%, #3B281E 60%, #24382B 100%); }
+        .slot-stone-2 { background: linear-gradient(145deg, #8B735B 0%, #5E4B3B 65%, #3B2F26 100%); }
+        .slot-stone-3 { background: linear-gradient(145deg, #2D5A3F 0%, #1F3F2C 65%, #423328 100%); }
+        .slot-stone-4 { background: linear-gradient(145deg, #7A5C41 0%, #4E3826 65%, #2B211A 100%); }
+
+        /* Pulse animation for interactive body-guide pins */
+        @keyframes pinPulse {
+            0% { transform: scale(1); opacity: 0.78; }
+            70% { transform: scale(1.95); opacity: 0; }
+            100% { transform: scale(1.95); opacity: 0; }
+        }
+        .pin-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pinPulse 2.2s ease-out infinite;
+        }
+
+        /* Smooth scroll offset so sticky header never covers section headings */
+        section[id] {
+            scroll-margin-top: 76px;
+        }
+
+        /* Hide horizontal scrollbar on mobile nav strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Bottom selection bar transition */
+        #selection-bar {
+            transition: transform 240ms ease, opacity 240ms ease;
+        }
+        #selection-bar.is-hidden {
+            transform: translateY(110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Back to top transition */
+        #back-to-top {
+            transition: opacity 220ms ease, transform 220ms ease;
+        }
+        #back-to-top.is-hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+        }
+
+        /* Accordion chevron rotation */
+        details[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Clean accessible focus ring */
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid #217946;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-parchment text-espresso min-h-screen flex flex-col">
+
+    <!-- Inline Toast Notification (Never uses alert) -->
+    <div id="toast" role="status" aria-live="polite"
+         class="fixed top-20 left-1/2 -translate-x-1/2 z-[120] bg-espresso text-parchment text-xs tracking-wide px-5 py-3 border border-brass shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 rounded-[2px]">
+    </div>
+
+    <!-- =====================================================================
+         1. SLIM STICKY TOP BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-parchment/95 backdrop-blur-md border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Emblem + Wordmark -->
+            <a href="#top" class="flex items-center gap-2.5 text-left shrink-0">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30" fill="#EFE9DF" stroke="#5E3B27" stroke-width="2"/>
+                    <path d="M18 48V28C18 22 25 18 32 13C39 18 46 22 46 28V48" stroke="#5E3B27" stroke-width="2.2" fill="#F7F3EC"/>
+                    <path d="M32 45C32 45 25 39 25 32C25 28 28.5 25.5 32 23C35.5 25.5 39 28 39 32C39 39 32 45 32 45Z" stroke="#217946" stroke-width="1.8" fill="rgba(33,121,70,0.12)"/>
+                    <path d="M22 42C24 38 27 36 32 36C37 36 40 38 42 42" stroke="#B5945B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="font-serif text-sm sm:text-base font-semibold tracking-[0.16em] uppercase text-espresso leading-none">
+                    Aurvia Wellness
+                </span>
+            </a>
+
+            <!-- Single-line smooth-scrolling navigation links -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar text-[11px] sm:text-xs uppercase tracking-[0.1em]" aria-label="Primary navigation">
+                <a href="#menu" data-nav="menu" class="nav-link px-2.5 sm:px-3 py-2 border-b-2 border-forest text-espresso font-medium whitespace-nowrap transition">Treatments</a>
+                <a href="#compare" data-nav="compare" class="nav-link px-2.5 sm:px-3 py-2 border-b-2 border-transparent text-muted hover:text-espresso whitespace-nowrap transition">Compare</a>
+                <a href="#body-guide" data-nav="body-guide" class="nav-link px-2.5 sm:px-3 py-2 border-b-2 border-transparent text-muted hover:text-espresso whitespace-nowrap transition">Body Guide</a>
+                <a href="#gallery" data-nav="gallery" class="nav-link px-2.5 sm:px-3 py-2 border-b-2 border-transparent text-muted hover:text-espresso whitespace-nowrap transition">Gallery</a>
+                <a href="#book" data-nav="book" class="nav-link ml-1 px-3 sm:px-4 py-1.5 bg-forest text-parchment hover:bg-forest-dark font-medium whitespace-nowrap transition rounded-[2px]">Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section id="top" class="hero-texture text-parchment border-b border-brass/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
+            <!-- Hero Brand Emblem -->
+            <div class="inline-flex items-center justify-center mb-5">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <circle cx="40" cy="40" r="37" stroke="#B5945B" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <circle cx="40" cy="40" r="32" fill="rgba(247,243,236,0.08)" stroke="#EFE9DF" stroke-width="1.5"/>
+                    <path d="M22 59V34C22 26.5 31 22 40 15C49 22 58 26.5 58 34V59" stroke="#EFE9DF" stroke-width="2" fill="rgba(94,59,39,0.28)"/>
+                    <path d="M40 55C40 55 31 47 31 39C31 34 35.5 30.5 40 27C44.5 30.5 49 34 49 39C49 47 40 55 40 55Z" stroke="#B5945B" stroke-width="1.8" fill="rgba(33,121,70,0.35)"/>
+                    <line x1="20" y1="59" x2="60" y2="59" stroke="#B5945B" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-brass mb-3">
+                स्वागत है · Inside Hotel Park Avenue &amp; Resorts, Sikar
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight leading-[1.1] max-w-3xl mx-auto mb-4">
+                Aurvia Wellness
+            </h1>
+            <p class="text-sm sm:text-base font-light text-parchment/80 max-w-xl mx-auto leading-relaxed mb-8">
+                A calm, unhurried spa inside Hotel Park Avenue &amp; Resorts offering full-body massages for hotel guests, wedding families, and visitors in Sikar.
+            </p>
+
+            <!-- Universal Primary Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+                <a href="#menu" class="px-6 py-3 bg-brass hover:bg-[#9E7E46] text-espresso text-xs uppercase tracking-[0.16em] font-semibold transition rounded-[2px]">
+                    Explore Menu
+                </a>
+                <a id="hero-spa-wa" href="#book" onclick="handleDirectSpaClick(event, 'whatsapp')"
+                   class="px-6 py-3 bg-forest hover:bg-forest-dark text-parchment text-xs uppercase tracking-[0.16em] font-medium transition rounded-[2px]">
+                    WhatsApp
+                </a>
+                <a id="hero-spa-call" href="tel:" onclick="handleDirectSpaClick(event, 'call')"
+                   class="px-6 py-3 border border-parchment/50 hover:bg-parchment/10 text-parchment text-xs uppercase tracking-[0.16em] font-medium transition rounded-[2px]">
+                    Call Spa Desk
+                </a>
+            </div>
+
+            <!-- Quiet, Understated In-Room Note -->
+            <p class="text-xs text-parchment/70 tracking-wide">
+                Book via WhatsApp or Call — or Dial 12 from your hotel room.
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         AT-A-GLANCE SANCTUARY STRIP
+         ===================================================================== -->
+    <div class="bg-alabaster border-b border-rule">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-saddle shrink-0"></span>
+                <span class="text-espresso/90">Inside Hotel Park Avenue &amp; Resorts</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest shrink-0"></span>
+                <span class="text-espresso/90"><strong>Dial 12</strong> In-Room Extension</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass shrink-0"></span>
+                <span class="text-espresso/90">45 / 60 / 90 Min Sessions</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-saddle shrink-0"></span>
+                <span class="text-espresso/90">Direct Spa Payment: Cash, UPI &amp; Card</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         3-STEP HOW IT WORKS STRIP
+         ===================================================================== -->
+    <div class="border-b border-rule bg-parchment">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex items-start gap-4">
+                <span class="font-serif text-2xl text-brass leading-none">01</span>
+                <div>
+                    <h2 class="text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-1">Choose Your Massage</h2>
+                    <p class="text-xs text-muted leading-relaxed">Browse all 7 massages, compare pressure and oils, or tap the Body Guide to pick where you feel tired.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <span class="font-serif text-2xl text-brass leading-none">02</span>
+                <div>
+                    <h2 class="text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-1">Pick Your Preferred Time</h2>
+                    <p class="text-xs text-muted leading-relaxed">Choose an hour and a 10-minute slot (±10 min flexible) for one person or a couple.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <span class="font-serif text-2xl text-brass leading-none">03</span>
+                <div>
+                    <h2 class="text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-1">Confirm with Reception</h2>
+                    <p class="text-xs text-muted leading-relaxed">Send your request on WhatsApp or SMS, or share your massage, duration, and preferred time when you <strong>Dial 12</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN CONTINUOUS EDITORIAL FLOW
+         ===================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20 pb-32">
+
+        <!-- -----------------------------------------------------------------
+             3. TREATMENT MENU SECTION
+            <!-- 3. TREATMENT MENU SECTION -->
+        <section id="menu">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1.5">01 / Massage Menu</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-espresso">Signature Treatments</h2>
+                </div>
+
+                <!-- Duration Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 text-xs" role="tablist" aria-label="Filter by duration">
+                    <button type="button" data-filter="all" onclick="setDurationFilter('all')" class="dur-pill px-3.5 py-1.5 border border-espresso bg-espresso text-parchment font-medium transition rounded-[2px]">All</button>
+                    <button type="button" data-filter="45" onclick="setDurationFilter('45')" class="dur-pill px-3.5 py-1.5 border border-rule bg-alabaster text-espresso hover:border-espresso transition rounded-[2px]">45 Min</button>
+                    <button type="button" data-filter="60" onclick="setDurationFilter('60')" class="dur-pill px-3.5 py-1.5 border border-rule bg-alabaster text-espresso hover:border-espresso transition rounded-[2px]">60 Min</button>
+                    <button type="button" data-filter="90" onclick="setDurationFilter('90')" class="dur-pill px-3.5 py-1.5 border border-rule bg-alabaster text-espresso hover:border-espresso transition rounded-[2px]">90 Min</button>
+                </div>
+            </div>
+
+            <!-- 7 Massage Cards Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <p class="text-[11px] text-muted mt-5 leading-relaxed">
+                Indicative prices shown in INR (45 / 60 / 90 min). Final availability and rates are confirmed directly at reception.
+            </p>
+
+            <!-- Upcoming Grooming & Makeup Section -->
+            <div class="mt-12 bg-alabaster border border-rule p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-rule mb-6">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-forest font-semibold mb-1">Coming Soon</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-normal text-espresso">Men's &amp; Women's Makeup &amp; Grooming</h3>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-saddle font-medium">Prices on request</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+                    <div class="bg-parchment border border-rule p-5">
+                        <h4 class="font-serif text-xl text-espresso mb-2">Women's Makeup &amp; Hair Styling</h4>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed">
+                            Party makeup, engagement and bridal looks, and festive hair styling for weddings and family functions at the resort.
+                        </p>
+                    </div>
+                    <div class="bg-parchment border border-rule p-5">
+                        <h4 class="font-serif text-xl text-espresso mb-2">Men's Grooming &amp; Add-Ons</h4>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed">
+                            Event grooming, clean skin prep, hair and beard styling, plus optional steam and couple room requests.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             4. COMPARE SECTION (SIDE-BY-SIDE PICKER + 6-POINT TABLE)
+            <!-- 4. COMPARE SECTION (SIDE-BY-SIDE PICKER + 6-POINT TABLE) -->
+        <section id="compare">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1.5">02 / Compare</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-espresso">Massage Comparison</h2>
+                </div>
+                <p class="text-xs text-muted">Pick 2 or 3 massages to compare side by side, or browse all 7 below.</p>
+            </div>
+
+            <!-- Interactive 2 or 3 Treatment Picker -->
+            <div class="bg-alabaster border border-rule p-5 sm:p-6 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-xs uppercase tracking-[0.16em] font-semibold text-espresso">Pick 2 or 3 to Compare Side by Side</h3>
+                        <p class="text-[11px] text-muted mt-0.5">Tap any massages below to place their details next to each other.</p>
+                    </div>
+                    <span id="compare-count" class="text-[11px] uppercase tracking-[0.12em] text-forest font-semibold">2 of 3 selected</span>
+                </div>
+                <div id="compare-chips" class="flex flex-wrap gap-2 mb-5"></div>
+                <div id="compare-side-by-side" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Full 6-Point Overview Table -->
+            <div class="overflow-x-auto border border-rule bg-white">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[900px]">
+                    <thead>
+                        <tr class="bg-espresso text-parchment text-[10px] uppercase tracking-[0.14em]">
+                            <th class="p-4 font-semibold w-44">Massage</th>
+                            <th class="p-4 font-semibold w-36">Pressure &amp; Feel</th>
+                            <th class="p-4 font-semibold w-60">What Happens in the Room</th>
+                            <th class="p-4 font-semibold w-44">Best For</th>
+                            <th class="p-4 font-semibold w-44">Oil / Lotion &amp; After-Feel</th>
+                            <th class="p-4 font-semibold w-36">Popular Choice</th>
+                            <th class="p-4 font-semibold w-40 text-right">Prices (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compare-tbody" class="divide-y divide-rule"></tbody>
+                </table>
+            </div>
+            <p class="text-[11px] text-muted mt-3">
+                Swipe sideways on mobile to see all columns. <strong>60 min</strong> and <strong>90 min</strong> are the most popular full-body options; <strong>45 min</strong> is always available when you are short on time.
+            </p>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             5. BODY GUIDE SECTION (FRONT / BACK SVG DIAGRAM)
+            <!-- 5. BODY GUIDE SECTION (FRONT / BACK SVG DIAGRAM) -->
+        <section id="body-guide">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1.5">03 / Body Guide</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-espresso">Body Comfort Guide</h2>
+                </div>
+                <p class="text-xs text-muted">Tap any glowing point on the diagram to see which massages help most.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Front & Back Fine-Line SVG Diagram -->
+                <div class="lg:col-span-7 bg-alabaster border border-rule p-5 sm:p-8">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-8 text-center">
+                        <!-- FRONT VIEW -->
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-saddle font-semibold mb-3">Front View</div>
+                            <svg viewBox="0 0 180 340" class="w-full max-w-[180px] mx-auto select-none" aria-label="Front body comfort map">
+                                <g fill="#F7F3EC" stroke="#5E3B27" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                                    <ellipse cx="90" cy="36" rx="18" ry="22"/>
+                                    <path d="M81 56 V69 C60 72 48 84 44 108 L34 172 C33 180 42 182 45 174 L58 118 L60 156 L55 190 L58 265 L54 316 C53 324 72 325 74 316 L84 222 C86 210 94 210 96 222 L106 316 C108 325 127 324 126 316 L122 265 L125 190 L120 156 L122 118 L135 174 C138 182 147 180 146 172 L136 108 C132 84 120 72 99 69 V56"/>
+                                </g>
+                                <line x1="90" y1="68" x2="90" y2="195" stroke="#DCD4C8" stroke-dasharray="3 3" stroke-width="1"/>
+                                <!-- Head & Neck -->
+                                <g class="cursor-pointer" onclick="selectZone('neck')">
+                                    <circle cx="90" cy="64" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-neck" cx="90" cy="64" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                                <!-- Full-Body Fatigue -->
+                                <g class="cursor-pointer" onclick="selectZone('full-body')">
+                                    <circle cx="90" cy="126" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-full-body" cx="90" cy="126" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                                <!-- Arms & Hands -->
+                                <g class="cursor-pointer" onclick="selectZone('arms')">
+                                    <circle cx="43" cy="148" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-arms" cx="43" cy="148" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                                <!-- Legs & Feet -->
+                                <g class="cursor-pointer" onclick="selectZone('legs')">
+                                    <circle cx="114" cy="252" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-legs" cx="114" cy="252" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- BACK VIEW -->
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-saddle font-semibold mb-3">Back View</div>
+                            <svg viewBox="0 0 180 340" class="w-full max-w-[180px] mx-auto select-none" aria-label="Back body comfort map">
+                                <g fill="#F7F3EC" stroke="#5E3B27" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                                    <ellipse cx="90" cy="36" rx="18" ry="22"/>
+                                    <path d="M81 56 V69 C60 72 48 84 44 108 L34 172 C33 180 42 182 45 174 L58 118 L60 156 L55 190 L58 265 L54 316 C53 324 72 325 74 316 L84 222 C86 210 94 210 96 222 L106 316 C108 325 127 324 126 316 L122 265 L125 190 L120 156 L122 118 L135 174 C138 182 147 180 146 172 L136 108 C132 84 120 72 99 69 V56"/>
+                                </g>
+                                <path d="M68 95 C78 108 82 120 82 132 M112 95 C102 108 98 120 98 132" stroke="#DCD4C8" stroke-width="1.2" fill="none"/>
+                                <line x1="90" y1="68" x2="90" y2="188" stroke="#DCD4C8" stroke-dasharray="3 3" stroke-width="1"/>
+                                <!-- Shoulders & Upper Back -->
+                                <g class="cursor-pointer" onclick="selectZone('shoulders')">
+                                    <circle cx="90" cy="98" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-shoulders" cx="90" cy="98" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                                <!-- Lower Back -->
+                                <g class="cursor-pointer" onclick="selectZone('lower-back')">
+                                    <circle cx="90" cy="158" r="9" fill="#B5945B" class="pin-pulse"/>
+                                    <circle id="pin-lower-back" cx="90" cy="158" r="7" fill="#B5945B" stroke="#F7F3EC" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Quick Zone Selector Pills -->
+                    <div id="zone-pills" class="flex flex-wrap justify-center gap-2 mt-6 pt-5 border-t border-rule"></div>
+                </div>
+
+                <!-- Recommendation Panel -->
+                <div class="lg:col-span-5 bg-white border border-rule p-6 sm:p-8">
+                    <div id="zone-card"></div>
+                    <p class="text-[11px] text-muted mt-6 pt-4 border-t border-rule">
+                        For comfort and relaxation only — always let your therapist know about any injuries, pain, or health notes before starting.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             6. GALLERY SECTION (CLEAN GUEST-FACING ARCHITECTURAL FRAMES)
+            <!-- 6. GALLERY SECTION (CLEAN GUEST-FACING ARCHITECTURAL FRAMES) -->
+        <section id="gallery">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1.5">04 / Atmosphere</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-espresso">Sanctuary Gallery</h2>
+                </div>
+                <p class="text-xs text-muted">A calm look inside the Aurvia Wellness space at Hotel Park Avenue &amp; Resorts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                <!-- Frame 1: The Sanctuary -->
+                <figure class="group relative overflow-hidden border border-rule slot-stone-1 h-72 sm:h-80">
+                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                        <path d="M90 320V140C90 90 145 60 200 28C255 60 310 90 310 140V320" stroke="#EFE9DF" stroke-width="1.5"/>
+                        <path d="M120 320V152C120 112 162 88 200 62C238 88 280 112 280 152V320" stroke="#B5945B" stroke-width="1"/>
+                        <circle cx="200" cy="170" r="38" stroke="#EFE9DF" stroke-width="0.9" stroke-dasharray="3 3"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                    <!-- Subtle Emblem Watermark -->
+                    <svg class="absolute top-4 right-4 w-8 h-8 opacity-60 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="#F7F3EC" stroke-width="1.5"/>
+                        <path d="M20 46V28C20 23 26 19 32 14C38 19 44 23 44 28V46" stroke="#F7F3EC" stroke-width="1.8"/>
+                    </svg>
+                    <figcaption class="absolute bottom-0 inset-x-0 p-5 text-parchment">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-brass mb-0.5">Sikar · Rajasthan</div>
+                        <div class="font-serif text-xl">The Sanctuary</div>
+                    </figcaption>
+                </figure>
+
+                <!-- Frame 2: Treatment Suite -->
+                <figure class="group relative overflow-hidden border border-rule slot-stone-2 h-72 sm:h-80">
+                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                        <rect x="44" y="36" width="312" height="248" stroke="#EFE9DF" stroke-width="1.2"/>
+                        <path d="M200 72C170 112 170 184 200 228C230 184 230 112 200 72Z" stroke="#EFE9DF" stroke-width="1.3"/>
+                        <line x1="200" y1="60" x2="200" y2="250" stroke="#B5945B" stroke-width="0.9"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                    <svg class="absolute top-4 right-4 w-8 h-8 opacity-60 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="#F7F3EC" stroke-width="1.5"/>
+                        <path d="M20 46V28C20 23 26 19 32 14C38 19 44 23 44 28V46" stroke="#F7F3EC" stroke-width="1.8"/>
+                    </svg>
+                    <figcaption class="absolute bottom-0 inset-x-0 p-5 text-parchment">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-brass mb-0.5">Quiet Comfort</div>
+                        <div class="font-serif text-xl">Treatment Suite</div>
+                    </figcaption>
+                </figure>
+
+                <!-- Frame 3: Botanical Scrub & Cream -->
+                <figure class="group relative overflow-hidden border border-rule slot-stone-3 h-72 sm:h-80">
+                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                        <circle cx="200" cy="160" r="88" stroke="#EFE9DF" stroke-width="1.2"/>
+                        <circle cx="200" cy="160" r="64" stroke="#B5945B" stroke-width="0.9" stroke-dasharray="4 3"/>
+                        <path d="M135 205C165 170 235 150 265 115" stroke="#EFE9DF" stroke-width="1.2"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                    <svg class="absolute top-4 right-4 w-8 h-8 opacity-60 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="#F7F3EC" stroke-width="1.5"/>
+                        <path d="M20 46V28C20 23 26 19 32 14C38 19 44 23 44 28V46" stroke="#F7F3EC" stroke-width="1.8"/>
+                    </svg>
+                    <figcaption class="absolute bottom-0 inset-x-0 p-5 text-parchment">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-brass mb-0.5">Body Care</div>
+                        <div class="font-serif text-xl">Botanical Scrub &amp; Cream</div>
+                    </figcaption>
+                </figure>
+
+                <!-- Frame 4: Warm Oil Ritual -->
+                <figure class="group relative overflow-hidden border border-rule slot-stone-4 h-72 sm:h-80">
+                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                        <path d="M120 210C120 250 156 268 200 268C244 268 280 250 280 210H120Z" stroke="#EFE9DF" stroke-width="1.3"/>
+                        <path d="M200 68C184 96 176 118 176 134C176 150 187 162 200 162C213 162 224 150 224 134C224 118 216 96 200 68Z" stroke="#B5945B" stroke-width="1.3"/>
+                    </svg>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                    <svg class="absolute top-4 right-4 w-8 h-8 opacity-60 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="#F7F3EC" stroke-width="1.5"/>
+                        <path d="M20 46V28C20 23 26 19 32 14C38 19 44 23 44 28V46" stroke="#F7F3EC" stroke-width="1.8"/>
+                    </svg>
+                    <figcaption class="absolute bottom-0 inset-x-0 p-5 text-parchment">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-brass mb-0.5">Aromatics</div>
+                        <div class="font-serif text-xl">Warm Oil Ritual</div>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Clean Brand Emblem Card -->
+            <div class="bg-alabaster border border-rule p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+                <div class="w-24 h-24 shrink-0 bg-parchment border border-rule flex items-center justify-center">
+                    <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="29" stroke="#5E3B27" stroke-width="2" fill="#F7F3EC"/>
+                        <path d="M18 48V28C18 22 25 18 32 13C39 18 46 22 46 28V48" stroke="#5E3B27" stroke-width="2"/>
+                        <path d="M32 45C32 45 25 39 25 32C25 28 28.5 25.5 32 23C35.5 25.5 39 28 39 32C39 39 32 45 32 45Z" stroke="#217946" stroke-width="1.8" fill="rgba(33,121,70,0.12)"/>
+                        <path d="M22 42C24 38 27 36 32 36C37 36 40 38 42 42" stroke="#B5945B" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="text-center sm:text-left">
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-saddle font-semibold mb-1">Brand Emblem</div>
+                    <h3 class="font-serif text-2xl text-espresso mb-1.5">Aurvia Wellness Mark</h3>
+                    <p class="text-xs sm:text-sm text-muted font-light leading-relaxed max-w-xl">
+                        A peaceful doorway framing a lotus bloom — symbolizing warm hospitality, calm rest, and thoughtful care inside Hotel Park Avenue &amp; Resorts.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             7. BOOKING REQUEST SECTION
+             ----------------------------------------------------------------- -->
+        <section id="book">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1.5">05 / Booking Request</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-espresso">Request a Booking</h2>
+                </div>
+                <div class="sm:text-right">
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted block mb-1">Reference Code</span>
+                    <span id="ref-code-display" class="font-mono text-sm font-semibold border border-espresso bg-alabaster px-2.5 py-1 inline-block">AW-0000</span>
+                </div>
+            </div>
+            <div class="border-l-2 border-forest bg-alabaster px-4 py-3 text-xs sm:text-sm text-espresso mb-8 space-y-1.5">
+                <p>
+                    <strong>Request only — pending reception confirmation.</strong> Sending this message does not lock a slot automatically. Our desk will confirm your time shortly.
+                </p>
+                <p class="text-xs text-muted">
+                    <strong class="text-espresso">In-room guests:</strong> Dial 12 from your room phone &nbsp;·&nbsp; <strong class="text-espresso">Walk-ins &amp; outside guests:</strong> WhatsApp or Call
+                </p>
+            </div>
+
+            <!-- Selected Treatments Summary -->
+            <div class="bg-white border border-rule p-5 mb-8">
+                <div class="flex items-center justify-between border-b border-rule pb-2.5 mb-3">
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] text-muted font-semibold">Selected Treatments (Couples &amp; Multi-Service Supported)</h3>
+                    <a href="#menu" class="text-[11px] uppercase tracking-[0.12em] text-forest hover:underline">+ Add from Menu</a>
+                </div>
+                <div id="selected-list" class="divide-y divide-rule text-sm"></div>
+            </div>
+
+            <!-- Simple Booking Form -->
+            <form onsubmit="event.preventDefault(); openDeskSlip();" class="bg-white border border-rule p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="guest-name" class="block text-[11px] uppercase tracking-[0.15em] text-muted font-medium mb-2">Guest Name *</label>
+                        <input id="guest-name" type="text" required placeholder="e.g. Rohan Sharma" oninput="syncBookingState()"
+                               class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]">
+                    </div>
+                    <div>
+                        <label for="room-number" class="block text-[11px] uppercase tracking-[0.15em] text-muted font-medium mb-2">
+                            Room No. <span class="normal-case tracking-normal font-normal">(optional, if staying at the hotel)</span>
+                        </label>
+                        <input id="room-number" type="text" placeholder="e.g. 204" oninput="syncBookingState()"
+                               class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <label for="guest-phone" class="block text-[11px] uppercase tracking-[0.15em] text-muted font-medium mb-2">
+                            Mobile No. <span class="normal-case tracking-normal font-normal">(optional)</span>
+                        </label>
+                        <input id="guest-phone" type="tel" placeholder="+91 ..." oninput="syncBookingState()"
+                               class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]">
+                    </div>
+
+                    <!-- Compact Hour + 10-Minute Dropdown Time Picker -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-[11px] uppercase tracking-[0.15em] text-muted font-medium mb-2">
+                            Preferred Time <span class="normal-case tracking-normal font-normal">(every 10 minutes)</span>
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <select id="time-hour" onchange="syncBookingState()" aria-label="Preferred hour"
+                                    class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]">
+                                <option value="09 AM">09 AM</option>
+                                <option value="10 AM">10 AM</option>
+                                <option value="11 AM">11 AM</option>
+                                <option value="12 PM">12 PM</option>
+                                <option value="01 PM">01 PM</option>
+                                <option value="02 PM">02 PM</option>
+                                <option value="03 PM">03 PM</option>
+                                <option value="04 PM">04 PM</option>
+                                <option value="05 PM" selected>05 PM</option>
+                                <option value="06 PM">06 PM</option>
+                                <option value="07 PM">07 PM</option>
+                                <option value="08 PM">08 PM</option>
+                                <option value="09 PM">09 PM</option>
+                            </select>
+                            <select id="time-minute" onchange="syncBookingState()" aria-label="Preferred minute"
+                                    class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]">
+                                <option value="00">:00</option>
+                                <option value="10">:10</option>
+                                <option value="20">:20</option>
+                                <option value="30" selected>:30</option>
+                                <option value="40">:40</option>
+                                <option value="50">:50</option>
+                            </select>
+                        </div>
+                        <label class="inline-flex items-center gap-2 mt-2.5 text-xs text-muted cursor-pointer">
+                            <input id="flex-toggle" type="checkbox" checked onchange="syncBookingState()" class="w-3.5 h-3.5 accent-[#217946]">
+                            <span>±10 min flexible</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="guest-note" class="block text-[11px] uppercase tracking-[0.15em] text-muted font-medium mb-2">
+                        Notes <span class="normal-case tracking-normal font-normal">(allergies, light/strong pressure, pregnancy, or injury note)</span>
+                    </label>
+                    <textarea id="guest-note" rows="2" placeholder="Optional notes for your therapist..." oninput="syncBookingState()"
+                              class="w-full bg-parchment/50 border border-rule px-3.5 py-2.5 text-sm focus:border-forest rounded-[2px]"></textarea>
+                </div>
+
+                <!-- 4 Free Action Buttons -->
+                <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <a id="wa-btn" href="#book" target="_blank" rel="noopener noreferrer" onclick="prepareWhatsApp()"
+                       class="bg-forest hover:bg-forest-dark text-parchment text-xs uppercase tracking-[0.12em] font-semibold py-3.5 px-4 text-center transition rounded-[2px]">
+                        Send Request on WhatsApp
+                    </a>
+                    <button type="button" onclick="sendSMS()"
+                            class="border border-espresso text-espresso hover:bg-espresso hover:text-parchment text-xs uppercase tracking-[0.12em] font-medium py-3.5 px-4 transition rounded-[2px]">
+                        Send via SMS
+                    </button>
+                    <button type="button" onclick="copyRequestText()"
+                            class="border border-rule bg-alabaster text-espresso hover:border-espresso text-xs uppercase tracking-[0.12em] font-medium py-3.5 px-4 transition rounded-[2px]">
+                        Copy Message
+                    </button>
+                    <button type="submit"
+                            class="bg-saddle hover:bg-espresso text-parchment text-xs uppercase tracking-[0.12em] font-medium py-3.5 px-4 transition rounded-[2px]">
+                        Show Desk / Dial 12 Slip
+                    </button>
+                </div>
+            </form>
+
+            <!-- Before Your Visit / Guest Notes Accordion -->
+            <div class="mt-14 pt-10 border-t border-rule">
+                <div class="mb-5">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-saddle mb-1">Before Your Visit</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-espresso">Guest Notes &amp; FAQ</h3>
+                </div>
+
+                <div class="divide-y divide-rule border-y border-rule">
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>How early should I arrive?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            Please arrive 5–10 minutes before your confirmed time so you can settle in and share how light or firm you would like your massage.
+                        </p>
+                    </details>
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>Do I pay at the hotel front desk or at the spa?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            Payment is made directly at the Aurvia Wellness desk after your session by <strong>Cash, UPI/QR, PhonePe, or Card</strong>. No online payment is taken on this menu.
+                        </p>
+                    </details>
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>Can couples or outside visitors book?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            Yes. You can add more than one massage to a single booking request and confirm availability with reception before arriving.
+                        </p>
+                    </details>
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>What if I have allergies, injuries, or am pregnant?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            Please mention any skin or oil sensitivities, recent injuries, or pregnancy in the Notes box when sending your request, and tell your therapist before you start.
+                        </p>
+                    </details>
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>Is my online request confirmed immediately?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            No — this page sends a <strong>booking request only</strong>. Your time is confirmed once reception replies on WhatsApp/SMS or confirms on <strong>Dial 12</strong>.
+                        </p>
+                    </details>
+                    <details class="group py-4">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-espresso">
+                            <span>What if my preferred time is slightly flexible?</span>
+                            <span class="faq-chevron text-saddle transition-transform duration-200">▾</span>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mt-2.5 pr-6">
+                            Keep <strong>±10 min flexible</strong> checked so reception can offer the closest open slot if a room is just finishing up.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-espresso text-parchment/85 border-t border-brass/50 pb-20 sm:pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5">
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <circle cx="32" cy="32" r="29" stroke="#B5945B" stroke-width="1.5"/>
+                    <path d="M18 48V28C18 22 25 18 32 13C39 18 46 22 46 28V48" stroke="#EFE9DF" stroke-width="1.8"/>
+                    <path d="M32 45C32 45 25 39 25 32C25 28 28.5 25.5 32 23C35.5 25.5 39 28 39 32C39 39 32 45 32 45Z" stroke="#B5945B" stroke-width="1.6" fill="rgba(33,121,70,0.35)"/>
+                </svg>
+                <div class="text-xs leading-relaxed space-y-1">
+                    <div class="font-serif text-base text-parchment tracking-[0.14em] uppercase">Aurvia Wellness</div>
+                    <p>
+                        Inside <a href="https://www.hotelparkavenueresorts.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-brass/60 hover:text-brass">Hotel Park Avenue &amp; Resorts</a>, Kudli Bus Stand, Shivsinghpura, Sikar, Rajasthan 332001
+                    </p>
+                    <p class="text-parchment/60">
+                        स्वागत है · Hotel front desk: <a href="tel:+917062524111" class="hover:text-parchment">70625 24111</a> · <a href="tel:+917062525111" class="hover:text-parchment">70625 25111</a>
+                    </p>
+                </div>
+            </div>
+            <div class="text-xs sm:text-right space-y-1">
+                <p class="text-parchment">In-room extension: <strong class="text-brass">Dial 12</strong></p>
+                <p class="text-parchment/60">Direct spa payment · Cash, UPI &amp; Card</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         QUIET BOTTOM SELECTION BAR
+         ===================================================================== -->
+    <div id="selection-bar" class="is-hidden fixed bottom-0 left-0 right-0 z-40 bg-espresso text-parchment border-t border-brass">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <span id="bar-summary" class="text-xs sm:text-sm tracking-wide">0 selected</span>
+            <a href="#book" class="px-4 py-2 bg-brass hover:bg-[#9E7E46] text-espresso text-[11px] uppercase tracking-[0.14em] font-semibold whitespace-nowrap transition rounded-[2px]">
+                Go to Book
+            </a>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FLOATING BACK TO TOP BUTTON
+         ===================================================================== -->
+    <button id="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="is-hidden fixed bottom-20 right-4 sm:right-6 z-40 w-10 h-10 bg-saddle hover:bg-espresso text-parchment border border-brass/60 shadow-md flex items-center justify-center rounded-[2px]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <!-- =====================================================================
+         DESK / DIAL 12 SLIP MODAL
+         ===================================================================== -->
+    <div id="slip-modal" class="fixed inset-0 z-[100] bg-espresso/75 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="slip-title">
+        <div class="bg-parchment border-2 border-saddle w-full max-w-lg p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 border-b border-rule pb-4 mb-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-saddle font-semibold mb-0.5">Aurvia Wellness · Desk / Dial 12 Slip</p>
+                    <h3 id="slip-title" class="font-serif text-2xl text-espresso">Read This When You Call</h3>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-forest bg-forest/10 border border-forest/30 px-2.5 py-1 whitespace-nowrap">Dial 12</span>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-forest font-semibold mb-3">
+                REQUESTED — Pending Reception Confirmation
+            </p>
+            <div id="slip-body" class="font-sans text-xs sm:text-sm leading-relaxed bg-white border border-rule p-4 mb-5 text-espresso space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-muted">Share these details on <strong>Dial 12</strong> — or tap Copy to send on WhatsApp/SMS.</span>
+                <div class="flex gap-2">
+                    <button type="button" onclick="copyRequestText()" class="border border-espresso px-4 py-2 text-xs uppercase tracking-[0.12em] hover:bg-alabaster transition rounded-[2px]">Copy</button>
+                    <button type="button" onclick="closeDeskSlip()" class="bg-espresso text-parchment px-4 py-2 text-xs uppercase tracking-[0.12em] hover:bg-saddle transition rounded-[2px]">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           DATA: 7 SIGNATURE MASSAGES (PLAIN, ZERO-JARGON ENGLISH)
+           ===================================================================== */
+        const MASSAGES = [
+            {
+                id: 'swedish',
+                name: 'Swedish Massage',
+                tag: 'First-time friendly',
+                medium: 'Oil',
+                pressureLevel: 2,
+                pressureLabel: 'Gentle to Medium',
+                desc: 'A soft, smooth full-body massage with warm oil. Easy and relaxing, great if you are trying a spa massage for the first time.',
+                inRoom: 'Gentle, smooth, long hand strokes all over the body at a calm, comfortable speed.',
+                bestFor: 'First-time guests, light tiredness, and everyday stress.',
+                afterFeel: 'Light oil sheen; calm, rested, and comfortable.',
+                popular: '60m / 90m',
+                prices: { '45': 1500, '60': 2000, '90': 2500 }
+            },
+            {
+                id: 'balinese',
+                name: 'Balinese Massage',
+                tag: 'Warm & balanced',
+                medium: 'Oil',
+                pressureLevel: 3,
+                pressureLabel: 'Medium Pressure',
+                desc: 'A classic mix of gentle stretching, steady pressing, and warm oil strokes to loosen tired muscles and leave you refreshed.',
+                inRoom: 'Warm oil paired with gentle stretches, palm pressing, and slow full-body strokes.',
+                bestFor: 'Guests who want a balanced mix of stretching and oil.',
+                afterFeel: 'Warm oil finish; relaxed muscles and soft skin.',
+                popular: '60m / 90m',
+                prices: { '45': 2500, '60': 3500, '90': 4500 }
+            },
+            {
+                id: 'deep-tissue',
+                name: 'Deep Tissue Massage',
+                tag: 'Strongest pressure',
+                medium: 'Oil',
+                pressureLevel: 5,
+                pressureLabel: 'Firm / Strong',
+                desc: 'Slow, strong pressure that works deep into tight shoulders, back, and sore muscles to help ease stubborn stiffness.',
+                inRoom: 'Slow, firm thumb and forearm pressure focused on tight spots in your back, neck, and shoulders.',
+                bestFor: 'Tight knots, driving or desk stiffness, and people who like strong pressure.',
+                afterFeel: 'Light oil finish; looser, deeply worked muscles.',
+                popular: '60m / 90m',
+                prices: { '45': 3000, '60': 4000, '90': 5000 }
+            },
+            {
+                id: 'aromatherapy',
+                name: 'Aromatherapy Massage',
+                tag: 'Best after travel',
+                medium: 'Oil',
+                pressureLevel: 2,
+                pressureLabel: 'Light to Medium',
+                desc: 'A calming full-body massage with pleasantly scented warm oils to help quiet your mind and ease travel tiredness.',
+                inRoom: 'Scented warm oils applied with slow, steady strokes designed for deep rest.',
+                bestFor: 'After a long journey, busy days, and evening relaxation.',
+                afterFeel: 'Light scented oil finish; peaceful and ready for sleep.',
+                popular: '60m / 90m',
+                prices: { '45': 2000, '60': 2500, '90': 3000 }
+            },
+            {
+                id: 'thai',
+                name: 'Traditional Thai Dry',
+                tag: 'No oil · Stretching',
+                medium: 'Dry',
+                pressureLevel: 4,
+                pressureLabel: 'Medium to Firm',
+                desc: 'An oil-free massage combining firm pressing and guided stretching to open stiff joints and help you feel light and active.',
+                inRoom: 'No oil is used. Firm palm and thumb pressing paired with gentle assisted stretching.',
+                bestFor: 'Body stiffness after travel and anyone who prefers no oil.',
+                afterFeel: 'Dry feel (no oil); stretched, light, and refreshed.',
+                popular: '60m / 90m',
+                prices: { '45': 2000, '60': 2500, '90': 3000 }
+            },
+            {
+                id: 'scrub',
+                name: 'Herbal Scrub',
+                tag: 'Fresh glowing skin',
+                medium: 'Scrub',
+                pressureLevel: 3,
+                pressureLabel: 'Medium · Polishing',
+                desc: 'A gentle full-body scrub that clears away dry, dull skin and leaves you feeling clean, bright, and energized.',
+                inRoom: 'Natural herbal scrub rubbed softly across the body to remove dry skin, followed by a clean rinse.',
+                bestFor: 'Dry or dull skin, wedding prep, and a fresh full-body clean feel.',
+                afterFeel: 'Freshly cleaned, smooth, and glowing skin.',
+                popular: '60m',
+                prices: { '45': 2500, '60': 3500, '90': 4500 }
+            },
+            {
+                id: 'cream',
+                name: 'Nourishing Cream',
+                tag: 'Soft hydrated skin',
+                medium: 'Cream',
+                pressureLevel: 2,
+                pressureLabel: 'Smooth & Gentle',
+                desc: 'A slow, soothing massage using rich moisturizing cream instead of oil to soften dry skin and help you unwind.',
+                inRoom: 'Smooth moisturizing cream massaged slowly over the body with gentle, flowing strokes.',
+                bestFor: 'Dry skin, weather dryness, and guests who prefer cream over oil.',
+                afterFeel: 'Deeply soft, moisturized, non-sticky skin.',
+                popular: '60m / 90m',
+                prices: { '45': 2000, '60': 2500, '90': 3000 }
+            }
+        ];
+
+        const ZONES = [
+            {
+                id: 'neck',
+                label: 'Head & Neck',
+                summary: 'Ideal after long drives, flights, or screen time. Slow, calming work around the neck and upper head helps you unwind quickly.',
+                recs: ['aromatherapy', 'deep-tissue'],
+                defaultDur: '60'
+            },
+            {
+                id: 'shoulders',
+                label: 'Shoulders & Upper Back',
+                summary: 'Slow, steady pressure across the shoulder blades paired with gentle stretching helps ease everyday tightness.',
+                recs: ['deep-tissue', 'balinese'],
+                defaultDur: '60'
+            },
+            {
+                id: 'lower-back',
+                label: 'Lower Back',
+                summary: 'Warm, unhurried pacing works best here so tight muscles can gradually relax without feeling rushed.',
+                recs: ['deep-tissue', 'swedish'],
+                defaultDur: '60'
+            },
+            {
+                id: 'arms',
+                label: 'Arms & Hands',
+                summary: 'Smooth, moisturizing forearm and hand strokes that pair wonderfully with longer full-body massages.',
+                recs: ['cream', 'aromatherapy'],
+                defaultDur: '45'
+            },
+            {
+                id: 'legs',
+                label: 'Legs & Feet',
+                summary: 'Refreshing relief after standing through weddings, family events, or sightseeing around Sikar.',
+                recs: ['thai', 'scrub'],
+                defaultDur: '60'
+            },
+            {
+                id: 'full-body',
+                label: 'Full-Body Fatigue',
+                summary: 'A complete head-to-toe rest using scented warm oil or rich cream at a slow, peaceful pace.',
+                recs: ['aromatherapy', 'cream'],
+                defaultDur: '90'
+            }
+        ];
+
+        /* =====================================================================
+           STATE
+           ===================================================================== */
+        // Set SPA_WHATSAPP_NUMBER (digits with country code, e.g. '9198XXXXXXXX') once ready
+        const SPA_WHATSAPP_NUMBER = '';
+        // Set SPA_PHONE_NUMBER (e.g. '+9198XXXXXXXX') once ready
+        const SPA_PHONE_NUMBER = '';
+
+        let durationFilter = 'all';
+        let selectedItems = [];
+        let activeZoneId = 'shoulders';
+        let compareSelection = ['balinese', 'deep-tissue'];
+        const refCode = 'AW-' + Math.floor(1000 + Math.random() * 9000);
+
+        function handleDirectSpaClick(event, mode) {
+            if (mode === 'call') {
+                if (!SPA_PHONE_NUMBER) {
+                    event.preventDefault();
+                    showToast('Dial 12 from your room, or add the direct spa number to enable one-tap calling.');
+                    return;
+                }
+                event.currentTarget.href = 'tel:' + SPA_PHONE_NUMBER;
+            } else if (mode === 'whatsapp') {
+                event.preventDefault();
+                prepareWhatsApp();
+                const url = document.getElementById('wa-btn').href;
+                if (!SPA_WHATSAPP_NUMBER) {
+                    showToast('Opening WhatsApp with your message ready to send.');
+                }
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function fmtINR(n) {
+            return '₹' + Number(n).toLocaleString('en-IN');
+        }
+
+        function renderDots(level) {
+            let out = '<span class="inline-flex items-center gap-1" aria-label="Pressure level ' + level + ' of 5">';
+            for (let i = 1; i <= 5; i++) {
+                out += `<span class="w-2 h-2 rounded-full ${i <= level ? 'bg-saddle' : 'bg-rule'}"></span>`;
+            }
+            return out + '</span>';
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+        }
+
+        /* =====================================================================
+           MENU RENDERING & FILTER
+           ===================================================================== */
+        function setDurationFilter(val) {
+            durationFilter = val;
+            document.querySelectorAll('.dur-pill').forEach(btn => {
+                const active = btn.dataset.filter === val;
+                btn.className = active
+                    ? 'dur-pill px-3.5 py-1.5 border border-espresso bg-espresso text-parchment font-medium transition rounded-[2px]'
+                    : 'dur-pill px-3.5 py-1.5 border border-rule bg-alabaster text-espresso hover:border-espresso transition rounded-[2px]';
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const defaultDur = durationFilter === 'all' ? '60' : durationFilter;
+
+            grid.innerHTML = MASSAGES.map(m => `
+                <article class="bg-white border border-rule p-6 flex flex-col justify-between hover:border-saddle/50 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 bg-alabaster text-saddle font-medium">${m.tag}</span>
+                            <span class="text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border border-rule text-muted">${m.medium}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-normal text-espresso mb-2">${m.name}</h3>
+                        <p class="text-xs sm:text-sm font-light text-muted leading-relaxed mb-4">${m.desc}</p>
+
+                        <div class="flex items-center justify-between text-[11px] text-muted pb-4 mb-4 border-b border-rule">
+                            <span>Pressure: <strong class="text-espresso font-medium">${m.pressureLabel}</strong></span>
+                            ${renderDots(m.pressureLevel)}
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-5">
+                            ${['45', '60', '90'].map(d => `
+                                <div class="p-2 border ${durationFilter === d ? 'border-forest bg-forest/5' : 'border-rule bg-parchment/60'}">
+                                    <div class="text-[10px] uppercase tracking-wider text-muted">${d} min</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-espresso mt-0.5">${fmtINR(m.prices[d])}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <select id="dur-${m.id}" aria-label="Duration for ${m.name}"
+                                class="flex-1 text-xs border border-rule bg-parchment/60 px-2.5 py-2 text-espresso focus:border-forest rounded-[2px]">
+                            <option value="45" ${defaultDur === '45' ? 'selected' : ''}>45 min — ${fmtINR(m.prices['45'])}</option>
+                            <option value="60" ${defaultDur === '60' ? 'selected' : ''}>60 min — ${fmtINR(m.prices['60'])}</option>
+                            <option value="90" ${defaultDur === '90' ? 'selected' : ''}>90 min — ${fmtINR(m.prices['90'])}</option>
+                        </select>
+                        <button type="button" onclick="addSelected('${m.id}')"
+                                class="px-3.5 py-2 bg-forest hover:bg-forest-dark text-parchment text-xs uppercase tracking-[0.08em] font-medium shrink-0 transition rounded-[2px]">
+                            + Add to Booking
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* =====================================================================
+           COMPARE SECTION (SIDE-BY-SIDE PICKER + 6-POINT TABLE)
+           ===================================================================== */
+        function toggleCompareItem(id) {
+            const idx = compareSelection.indexOf(id);
+            if (idx > -1) {
+                compareSelection.splice(idx, 1);
+            } else {
+                if (compareSelection.length >= 3) {
+                    showToast('You can compare up to 3 massages at once.');
+                    return;
+                }
+                compareSelection.push(id);
+            }
+            renderComparePicker();
+        }
+
+        function renderComparePicker() {
+            const chipsEl = document.getElementById('compare-chips');
+            const gridEl = document.getElementById('compare-side-by-side');
+            const countEl = document.getElementById('compare-count');
+            if (!chipsEl || !gridEl) return;
+
+            countEl.textContent = `${compareSelection.length} of 3 selected`;
+
+            chipsEl.innerHTML = MASSAGES.map(m => {
+                const selected = compareSelection.includes(m.id);
+                return `
+                    <button type="button" onclick="toggleCompareItem('${m.id}')"
+                            class="px-3 py-1.5 text-xs border transition rounded-[2px] ${selected ? 'bg-forest text-parchment border-forest font-medium' : 'bg-parchment border-rule text-espresso hover:border-espresso'}">
+                        ${selected ? '✓ ' : '+ '}${m.name}
+                    </button>
+                `;
+            }).join('');
+
+            if (compareSelection.length === 0) {
+                gridEl.innerHTML = '<div class="col-span-full bg-parchment border border-rule p-5 text-xs text-muted text-center">Select 2 or 3 massages above to compare them side by side.</div>';
+                return;
+            }
+
+            const chosen = compareSelection.map(id => MASSAGES.find(m => m.id === id)).filter(Boolean);
+            gridEl.innerHTML = chosen.map(m => `
+                <article class="bg-white border border-rule p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-rule">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.14em] text-saddle font-medium">${m.medium}</div>
+                                <h4 class="font-serif text-xl text-espresso">${m.name}</h4>
+                            </div>
+                            <button type="button" onclick="toggleCompareItem('${m.id}')" class="text-[10px] uppercase tracking-wider text-muted hover:text-espresso">Remove</button>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Pressure &amp; Feel</div>
+                                <div class="flex items-center gap-2">${renderDots(m.pressureLevel)} <span class="font-medium text-espresso">${m.pressureLabel}</span></div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.12em] text-muted mb-0.5">What Happens in the Room</div>
+                                <p class="text-espresso/90 font-light leading-relaxed">${m.inRoom}</p>
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.12em] text-muted mb-0.5">Best For</div>
+                                <p class="text-espresso leading-relaxed">${m.bestFor}</p>
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.12em] text-muted mb-0.5">Oil / Lotion &amp; After-Feel</div>
+                                <p class="text-muted font-light leading-relaxed">${m.afterFeel}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-rule">
+                        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-3">
+                            <div class="p-1.5 border border-rule bg-parchment/50">
+                                <div class="text-[9px] text-muted uppercase">45m</div>
+                                <div class="text-espresso">${fmtINR(m.prices['45'])}</div>
+                            </div>
+                            <div class="p-1.5 border border-forest bg-forest/5">
+                                <div class="text-[9px] text-forest uppercase font-semibold">60m ★</div>
+                                <div class="text-espresso font-semibold">${fmtINR(m.prices['60'])}</div>
+                            </div>
+                            <div class="p-1.5 border border-brass bg-brass/10">
+                                <div class="text-[9px] text-saddle uppercase font-semibold">90m ★</div>
+                                <div class="text-espresso font-semibold">${fmtINR(m.prices['90'])}</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addSelectedQuick('${m.id}', '60')" class="w-full py-2 bg-forest hover:bg-forest-dark text-parchment text-[10px] uppercase tracking-[0.14em] font-semibold transition rounded-[2px]">
+                            + Add 60 Min to Booking
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderCompareTable() {
+            const tbody = document.getElementById('compare-tbody');
+            tbody.innerHTML = MASSAGES.map(m => `
+                <tr class="hover:bg-alabaster/40 transition-colors">
+                    <td class="p-4 align-top">
+                        <div class="font-serif text-lg text-espresso">${m.name}</div>
+                        <button type="button" onclick="addSelectedQuick('${m.id}', '60')" class="mt-2 text-[10px] uppercase tracking-[0.12em] text-forest font-semibold hover:underline">+ Add 60m</button>
+                    </td>
+                    <td class="p-4 align-top">
+                        <div class="mb-1.5">${renderDots(m.pressureLevel)}</div>
+                        <div class="text-xs font-medium text-espresso">${m.pressureLabel}</div>
+                    </td>
+                    <td class="p-4 align-top text-xs text-muted font-light leading-relaxed">${m.inRoom}</td>
+                    <td class="p-4 align-top text-xs text-espresso leading-relaxed">${m.bestFor}</td>
+                    <td class="p-4 align-top text-xs text-muted font-light leading-relaxed">${m.afterFeel}</td>
+                    <td class="p-4 align-top">
+                        <span class="inline-block px-2 py-0.5 bg-brass/15 border border-brass/50 text-[10px] uppercase tracking-[0.1em] text-saddle font-semibold">${m.popular}</span>
+                    </td>
+                    <td class="p-4 align-top text-right text-xs text-espresso whitespace-nowrap space-y-0.5">
+                        <div class="text-muted">45m: ${fmtINR(m.prices['45'])}</div>
+                        <div class="font-semibold text-forest">60m: ${fmtINR(m.prices['60'])}</div>
+                        <div class="font-semibold text-saddle">90m: ${fmtINR(m.prices['90'])}</div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /* =====================================================================
+           BODY GUIDE (FRONT / BACK SVG)
+           ===================================================================== */
+        function renderZonePills() {
+            document.getElementById('zone-pills').innerHTML = ZONES.map(z => `
+                <button type="button" onclick="selectZone('${z.id}')"
+                        class="px-3 py-1.5 text-[11px] uppercase tracking-[0.1em] border transition rounded-[2px] ${z.id === activeZoneId ? 'bg-forest text-parchment border-forest' : 'bg-parchment border-rule text-espresso hover:border-espresso'}">
+                    ${z.label}
+                </button>
+            `).join('');
+        }
+
+        function selectZone(id) {
+            activeZoneId = id;
+            ZONES.forEach(z => {
+                const pin = document.getElementById('pin-' + z.id);
+                if (pin) {
+                    pin.setAttribute('fill', z.id === id ? '#217946' : '#B5945B');
+                    pin.setAttribute('r', z.id === id ? '8.5' : '6.5');
+                }
+            });
+            renderZonePills();
+
+            const z = ZONES.find(x => x.id === id) || ZONES[0];
+            const recs = z.recs.map(rid => MASSAGES.find(m => m.id === rid)).filter(Boolean);
+            document.getElementById('zone-card').innerHTML = `
+                <p class="text-[10px] uppercase tracking-[0.2em] text-saddle font-semibold mb-1">Selected Area</p>
+                <h3 class="font-serif text-2xl sm:text-3xl text-espresso mb-2">${z.label}</h3>
+                <p class="text-xs sm:text-sm font-light text-muted leading-relaxed mb-6">${z.summary}</p>
+                <div class="space-y-4">
+                    ${recs.map(m => `
+                        <div class="border border-rule bg-alabaster/60 p-4">
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <span class="font-serif text-lg text-espresso">${m.name}</span>
+                                <span class="text-xs font-medium text-forest">${fmtINR(m.prices[z.defaultDur])} · ${z.defaultDur}m</span>
+                            </div>
+                            <p class="text-xs text-muted font-light mb-3">${m.bestFor}</p>
+                            <button type="button" onclick="addSelectedQuick('${m.id}', '${z.defaultDur}')"
+                                    class="px-4 py-2 bg-forest hover:bg-forest-dark text-parchment text-[10px] uppercase tracking-[0.14em] font-semibold transition rounded-[2px]">
+                                + Add to Booking
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           SELECTION BAR & BOOKING STATE
+           ===================================================================== */
+        function addSelected(id) {
+            const sel = document.getElementById('dur-' + id);
+            addSelectedQuick(id, sel ? sel.value : '60');
+        }
+
+        function addSelectedQuick(id, dur) {
+            const m = MASSAGES.find(x => x.id === id);
+            if (!m) return;
+            selectedItems.push({
+                uid: Date.now() + Math.random(),
+                id: m.id,
+                name: m.name,
+                duration: String(dur),
+                price: m.prices[String(dur)]
+            });
+            updateSelectionUI();
+            showToast(`Added ${m.name} (${dur} min)`);
+        }
+
+        function removeSelected(uid) {
+            selectedItems = selectedItems.filter(x => x.uid !== uid);
+            updateSelectionUI();
+        }
+
+        function updateSelectionUI() {
+            const bar = document.getElementById('selection-bar');
+            const summary = document.getElementById('bar-summary');
+            const list = document.getElementById('selected-list');
+
+            if (selectedItems.length === 0) {
+                bar.classList.add('is-hidden');
+                list.innerHTML = '<div class="py-4 text-xs text-muted">No massage selected yet. Add one from the Menu or Body Guide, or send a general enquiry.</div>';
+            } else {
+                const totalMin = selectedItems.reduce((s, x) => s + parseInt(x.duration, 10), 0);
+                const totalINR = selectedItems.reduce((s, x) => s + x.price, 0);
+                bar.classList.remove('is-hidden');
+                summary.textContent = `${selectedItems.length} selected · ${totalMin} min · ${fmtINR(totalINR)} est.`;
+
+                list.innerHTML = selectedItems.map((item, idx) => `
+                    <div class="py-3 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="font-serif text-base text-espresso">${idx + 1}. ${item.name}</span>
+                            <span class="text-xs text-muted ml-2">${item.duration} min · ${fmtINR(item.price)} est.</span>
+                        </div>
+                        <button type="button" onclick="removeSelected(${item.uid})" class="text-[11px] uppercase tracking-[0.1em] text-saddle hover:underline">Remove</button>
+                    </div>
+                `).join('');
+            }
+            syncBookingState();
+        }
+
+        function getFormattedTime() {
+            const [hr, period] = document.getElementById('time-hour').value.split(' ');
+            const min = document.getElementById('time-minute').value;
+            const flex = document.getElementById('flex-toggle').checked ? ' (±10 min flexible)' : '';
+            return `${hr}:${min} ${period}${flex}`;
+        }
+
+        function buildRequestText() {
+            const name = document.getElementById('guest-name').value.trim() || '[Name]';
+            const room = document.getElementById('room-number').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+            const note = document.getElementById('guest-note').value.trim();
+
+            const services = selectedItems.length > 0
+                ? selectedItems.map((x, i) => `  ${i + 1}. ${x.name} (${x.duration}m — ${fmtINR(x.price)} est.)`).join('\n')
+                : '  General spa enquiry (to choose at reception)';
+
+            const totalINR = selectedItems.reduce((s, x) => s + x.price, 0);
+            const lines = [
+                `Aurvia Wellness — Booking Request`,
+                `Ref: ${refCode}`,
+                `Status: REQUESTED — Pending Reception Confirmation`,
+                `Name: ${name}` + (room ? ` | Room: ${room}` : ''),
+                phone ? `Mobile: ${phone}` : null,
+                `Preferred Time: ${getFormattedTime()}`,
+                `Treatments:\n${services}`,
+                selectedItems.length > 0 ? `Est. Total: ${fmtINR(totalINR)} (indicative)` : null,
+                note ? `Notes: ${note}` : null,
+                `Location: Hotel Park Avenue & Resorts, Sikar (Dial 12)`
+            ].filter(Boolean);
+            return lines.join('\n');
+        }
+
+        function syncBookingState() {
+            const refEl = document.getElementById('ref-code-display');
+            if (refEl) refEl.textContent = refCode;
+
+            const slipBodyEl = document.getElementById('slip-body');
+            if (slipBodyEl) {
+                const name = document.getElementById('guest-name').value.trim() || 'Not entered yet';
+                const room = document.getElementById('room-number').value.trim();
+                const phone = document.getElementById('guest-phone').value.trim();
+                const note = document.getElementById('guest-note').value.trim();
+                const totalINR = selectedItems.reduce((s, x) => s + x.price, 0);
+
+                const treatmentsHtml = selectedItems.length > 0
+                    ? selectedItems.map((x, i) => `<div>${i + 1}. <strong>${x.name}</strong> (${x.duration} min — ${fmtINR(x.price)} est.)</div>`).join('')
+                    : '<div>General spa enquiry (choose at reception)</div>';
+
+                slipBodyEl.innerHTML = `
+                    <div class="pb-2 border-b border-rule">
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-muted mb-1">1. Massage &amp; Duration</div>
+                        ${treatmentsHtml}
+                        ${selectedItems.length > 0 ? `<div class="text-xs text-muted mt-1">Est. Total: <strong class="text-espresso">${fmtINR(totalINR)}</strong></div>` : ''}
+                    </div>
+                    <div class="pb-2 border-b border-rule">
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-muted mb-0.5">2. Preferred Time</div>
+                        <div class="font-medium text-espresso">${getFormattedTime()}</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-[0.14em] text-muted mb-0.5">3. Your Name &amp; Room No.</div>
+                        <div class="text-espresso"><strong>${name}</strong>${room ? ` · Room ${room}` : ''}${phone ? ` · ${phone}` : ''}</div>
+                        ${note ? `<div class="text-xs text-muted mt-1">Note: ${note}</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        function prepareWhatsApp() {
+            const digits = SPA_WHATSAPP_NUMBER.replace(/\D/g, '');
+            const base = digits ? `https://wa.me/${digits}?text=` : 'https://wa.me/?text=';
+            document.getElementById('wa-btn').href = base + encodeURIComponent(buildRequestText());
+        }
+
+        function sendSMS() {
+            const target = SPA_PHONE_NUMBER ? SPA_PHONE_NUMBER : '';
+            window.location.href = `sms:${target}?body=` + encodeURIComponent(buildRequestText());
+        }
+
+        function copyRequestText() {
+            const ta = document.createElement('textarea');
+            ta.value = buildRequestText();
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Booking message copied.');
+            } catch (e) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openDeskSlip() {
+            syncBookingState();
+            const m = document.getElementById('slip-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeDeskSlip() {
+            const m = document.getElementById('slip-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        /* =====================================================================
+           SCROLL SPY (ACTIVE NAV HIGHLIGHT) + BACK TO TOP
+           ===================================================================== */
+        const NAV_SECTIONS = ['menu', 'compare', 'body-guide', 'gallery', 'book'];
+
+        function updateActiveNav() {
+            let current = 'menu';
+            const scrollPos = window.scrollY + 120;
+            for (const id of NAV_SECTIONS) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollPos) {
+                    current = id;
+                }
+            }
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isBook = link.dataset.nav === 'book';
+                const active = link.dataset.nav === current;
+                if (!isBook) {
+                    link.classList.toggle('border-forest', active);
+                    link.classList.toggle('text-espresso', active);
+                    link.classList.toggle('font-medium', active);
+                    link.classList.toggle('border-transparent', !active);
+                    link.classList.toggle('text-muted', !active);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            updateActiveNav();
+            const btn = document.getElementById('back-to-top');
+            if (window.scrollY > 360) {
+                btn.classList.remove('is-hidden');
+            } else {
+                btn.classList.add('is-hidden');
+            }
+        });
+
+        /* =====================================================================
+           INIT
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            renderComparePicker();
+            renderCompareTable();
+            selectZone(activeZoneId);
+            updateSelectionUI();
+            syncBookingState();
+            updateActiveNav();
+        });
+    </script>
+</body>
+</html>
